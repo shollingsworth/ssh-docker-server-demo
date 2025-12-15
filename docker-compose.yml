@@ -1,0 +1,26 @@
+# yamllint disable-line
+# yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-go/master/schema/compose-spec.json
+# https://www.schemastore.org/json/
+---
+services:
+  sshd:
+    build:
+      context: .
+      args:
+        USERNAME: demo
+        # this is random, the user will be locked otherwise (note the $$)
+        HASH_PASSWORD: >-
+          $$y$$j9T$$4FXmeAbLGVducvPLs5P3Z1$$WYcwXxdpMfoWGNyKzwtqzjviV1GsDeks1iKNRzZnwc1
+    ports:
+      - "2222:22"
+    volumes:
+      - ./authorized_keys:/home/demo/.ssh/authorized_keys:ro
+    # command: >
+    #   bash -lc "
+    #     chown -R demo:demo /home/demo/.ssh &&
+    #     chmod 700 /home/demo/.ssh &&
+    #     chmod 600 /home/demo/.ssh/authorized_keys &&
+    #     ssh-keygen -A &&
+    #     exec /usr/sbin/sshd -D -e
+    #   "
+    restart: unless-stopped
